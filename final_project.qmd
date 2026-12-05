@@ -4,8 +4,6 @@ format: pdf
 editor: visual
 ---
 
-'''
-
 ```{r}
 #| label: setup
 #| echo: false
@@ -17,7 +15,7 @@ DWTS <- read.csv("./datasets /Week Eliminated and Place  - Sheet1.csv", header =
 
 ```
 
-``` R
+``` r
 {r}
 #| label: clean-scores
 #| eacho: false
@@ -32,6 +30,4 @@ DWTSLong <- DWTS %>%
     week = parse_number(week),
     score = parse_number(score)
   )
-
-  
 ```
