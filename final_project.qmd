@@ -4,11 +4,53 @@ format: pdf
 editor: visual
 ---
 
-#Introduction
+# Introduction
 
-##Background
+## Background
 
 Dancing with the Stars is a live reality dance competition that has become beloved throughout the United States. The show pairs one celebrity with one professional dancer, creating 16 pairings. Each week, the pairs perform a one-minute routine and are judged by Derek Hough, Carrie Ann Inaba, and Bruno Tonioli. The three judges score each routine from 0–10, with their scores added together for a combined score between 0–30 for each pair. Another important aspect of the competition is the audience vote. As each pair performs, the audience has the opportunity to text 21523 to cast votes for their favorite pairs, with a maximum of ten votes per pair. For example, someone who likes Pair 1 and Pair 2 may vote for Pair 1 ten times and Pair 2 five times. At the end of the episode, the judges' scores and audience votes are combined to determine which couple is eliminated from the competition that week. The elimination schedule varies throughout the season. Most weeks, one pair is eliminated, except for Weeks 1 and 7, when two pairs were eliminated, and Week 6, when no couples were eliminated. There are also additional twists that affect the judges' scoring. During Weeks 5–8, guest judges increased the maximum possible judges' score to 40. In Week 9, the remaining teams performed twice, with the second round offering an opportunity to earn two bonus points. In Week 10, teams performed twice and received judges' scores for both performances, allowing for a maximum score of 60. Finally, during the finale, the remaining five pairs performed three times, resulting in a maximum possible judges' score of 90.
+
+## Research Questions
+
+With both judges’ scores and audience votes contributing to the outcome, a pair's success in the competition depends on more than just their performance on the dance floor. This scoring system makes it interesting to explore how judges’ scores relate to the competition's overall outcome. In this project, we investigate two main questions. First, how does the average judges’ score of finalists compare to their final placement? This allows us to examine whether finalists who receive higher average judges’ scores tend to place higher in the competition. Second, is there a relationship between a team’s average judges’ scores and the week in which they are eliminated from Dancing with the Stars? This allows us to explore whether teams with higher average judges’ scores tend to remain in the competition longer. Together, these questions help us understand whether higher judges’ scores are associated with greater success in the competition or if it is truly a popularity contest.
+
+## Data
+
+### Data Provenance
+
+Our data come from two sources. One source was Poptistics, an Instagram account that posts statistics and information about popular culture, including Dancing with the Stars. This source helped us gather data about each team’s weekly judges' score. The second source is Wikipedia’s Dancing with the Stars Season 35 page. This source provided data on weekly eliminations and final placements. The Wikipedia page is edited by volunteers and includes tables documenting the season’s weekly scores and competition results. We used the information from these sources to create two separate datasets. The first dataset includes each celebrity's name, their partner’s name, the week they were eliminated or finished the competition, and their final placement. The second dataset includes each celebrity's name, their partner’s name, their team name, their team’s judges’ scores for each week, along with their overall average score. Because the maximum possible judges’ score varied across weeks, we calculated the ratio of each team’s score to that week's maximum possible score ((team’s judges’ score/maximum possible score that week)x100). This allowed us to compare scores across weeks on the same scale. Each case in our dataset represents one celebrity-and-professional-dancer pairing competing in Season 35 of Dancing with the Stars. The show's judges assigned the original scores during each performance, while the elimination results and final placements came from the competition outcomes.
+
+### Attributes of Interest
+
+The main attributes we focus on in our analysis are each team’s average judges’ score, final placement, and the week in which they were eliminated. We calculated average judges’ scores from each team’s weekly scores and standardized them as percentages to account for differences in the maximum possible score across weeks. We included the week eliminated and final placement in our original dataset. These attributes allow us to examine whether higher judges’ scores are associated with better final placements and longer time lasting in the competition.
+
+### FAIR and CARE Principles
+
+FAIR and CARE are two sets of principles that help explain whether data is handled responsibly and whether others can understand, access, and use it.
+
+**FAIR** stands for findable, accessible, interoperable, and reusable. In summary, FAIR focuses on making data easy to find, access, understand, and reuse.
+
+- **Findable:** We provided links to the original sources (Poptistics and Wikipedia) so readers can locate the information used in our analysis. Our public GitHub repository also makes our project easy to locate.
+
+- **Accessible:** Both sources provide publicly available information that any reader can access. Our group’s GitHub repository is also public, allowing others to access our datasets, code, and analysis.
+
+- **Interoperable:** We organized the information into structured datasets that can be imported into R and compared using shared “Celebrity” and “Partner” identifiers.
+
+- **Reusable:** We documented our data sources and explained how we created our datasets, including how we calculated score ratios to account for changes in the maximum possible judges’ scores across weeks. Our public GitHub repository allows others to review and potentially reuse our work. Additionally, our report includes a code appendix with clearly documented, commented code that allows others to reproduce our analysis.
+
+  **CARE** stands for collective benefit, authority to control, responsibility, and ethics. In summary, it focuses on ensuring data is used responsibly and ethically, in ways that respect the people and communities connected to it.
+
+- **Collective**: Our project provides an educational analysis of Dancing with the Stars that may be interesting to viewers and fans of the show.
+
+- **Authority to Control:** Our project uses publicly available information and does not claim ownership of the original data.
+
+- **Responsibility:** We aim to accurately represent the competition results and explain the calculations and transformations made to the original data.
+
+- **Ethics:** We use publicly available competition information rather than private personal information and give credit to the original sources. Our analysis is intended to explore statistical patterns in Dancing with the Stars for informational and educational purposes, not to criticize contestants or judges or make anyone look bad.
+
+  That said, FAIR is more directly applicable to this project. Our project uses publicly available entertainment data. Therefore, aspects of CARE such as Authority to Control are less directly applicable.
+
+'''
 
 ```{r}
 #| label: setup
@@ -36,15 +78,6 @@ DWTSLong <- DWTS %>%
     week = parse_number(week),
     score = parse_number(score)
   )
-```
 
-```{{r}}
-#| label: team-averages
-#| echo: false
-
-TeamAverage <- DWTSLong %>%
-  group_by(celebrity, pro_partner, team, placement, week_eliminated) %>%
-  summarize(
-    average_score = mean(score, na.rm = TRUE)
-  )
+  
 ```
