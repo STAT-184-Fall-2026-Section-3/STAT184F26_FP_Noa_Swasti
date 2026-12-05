@@ -3,6 +3,13 @@ title: "final_project"
 format: typst
 editor: visual
 ---
+#Introduction 
+
+##Background
+
+Dancing with the Stars is a live reality dance competition that has become beloved throughout the United States. The show pairs one celebrity with one professional dancer, creating 16 pairings. Each week, the pairs perform a one-minute routine and are judged by Derek Hough, Carrie Ann Inaba, and Bruno Tonioli. The three judges score each routine from 0–10, with their scores added together for a combined score between 0–30 for each pair.
+Another important aspect of the competition is the audience vote. As each pair performs, the audience has the opportunity to text 21523 to cast votes for their favorite pairs, with a maximum of ten votes per pair. For example, someone who likes Pair 1 and Pair 2 may vote for Pair 1 ten times and Pair 2 five times. At the end of the episode, the judges' scores and audience votes are combined to determine which couple is eliminated from the competition that week.
+The elimination schedule varies throughout the season. Most weeks, one pair is eliminated, except for Weeks 1 and 7, when two pairs were eliminated, and Week 6, when no couples were eliminated. There are also additional twists that affect the judges' scoring. During Weeks 5–8, guest judges increased the maximum possible judges' score to 40. In Week 9, the remaining teams performed twice, with the second round offering an opportunity to earn two bonus points. In Week 10, teams performed twice and received judges' scores for both performances, allowing for a maximum score of 60. Finally, during the finale, the remaining five pairs performed three times, resulting in a maximum possible judges' score of 90.
 
 ## Quarto
 
