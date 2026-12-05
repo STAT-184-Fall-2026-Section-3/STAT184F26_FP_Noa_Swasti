@@ -1,6 +1,6 @@
 ---
 title: "final_project"
-format: typst
+format: pdf
 editor: visual
 ---
 #Introduction 
@@ -11,23 +11,34 @@ Dancing with the Stars is a live reality dance competition that has become belov
 Another important aspect of the competition is the audience vote. As each pair performs, the audience has the opportunity to text 21523 to cast votes for their favorite pairs, with a maximum of ten votes per pair. For example, someone who likes Pair 1 and Pair 2 may vote for Pair 1 ten times and Pair 2 five times. At the end of the episode, the judges' scores and audience votes are combined to determine which couple is eliminated from the competition that week.
 The elimination schedule varies throughout the season. Most weeks, one pair is eliminated, except for Weeks 1 and 7, when two pairs were eliminated, and Week 6, when no couples were eliminated. There are also additional twists that affect the judges' scoring. During Weeks 5–8, guest judges increased the maximum possible judges' score to 40. In Week 9, the remaining teams performed twice, with the second round offering an opportunity to earn two bonus points. In Week 10, teams performed twice and received judges' scores for both performances, allowing for a maximum score of 60. Finally, during the finale, the remaining five pairs performed three times, resulting in a maximum possible judges' score of 90.
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+'''
 
 ```{r}
-1 + 1
-```
-
-You can add options to executable code like this
-
-```{r}
+#| label: setup
 #| echo: false
-2 * 2
+
+library(tidyverse)
+library(knitr)
+
+DWTS <- read.csv("./datasets /Week Eliminated and Place  - Sheet1.csv", header = TRUE)
+
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+``` R
+{r}
+#| label: clean-scores
+#| eacho: false
+
+DWTSLong <- DWTS %>%
+  pivot_longer(
+    cols = week1:week11,
+    names_to = "week",
+    values_to = "score"
+  ) %>%
+  mutate(
+    week = parse_number(week),
+    score = parse_number(score)
+  )
+
+  
+```
