@@ -10,10 +10,28 @@ editor: visual
 #| label: setup
 #| echo: false
 
-# Style Guide: Tidyverse Style Guide
 library(tidyverse)
 library(knitr)
 
 DWTS <- read.csv("./datasets /Week Eliminated and Place  - Sheet1.csv", header = TRUE)
 
+```
+
+``` R
+{r}
+#| label: clean-scores
+#| eacho: false
+
+DWTSLong <- DWTS %>%
+  pivot_longer(
+    cols = week1:week11,
+    names_to = "week",
+    values_to = "score"
+  ) %>%
+  mutate(
+    week = parse_number(week),
+    score = parse_number(score)
+  )
+
+  
 ```
