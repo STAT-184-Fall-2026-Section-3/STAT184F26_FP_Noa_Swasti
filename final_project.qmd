@@ -37,3 +37,14 @@ DWTSLong <- DWTS %>%
     score = parse_number(score)
   )
 ```
+
+```{{r}}
+#| label: team-averages
+#| echo: false
+
+TeamAverage <- DWTSLong %>%
+  group_by(celebrity, pro_partner, team, placement, week_eliminated) %>%
+  summarize(
+    average_score = mean(score, na.rm = TRUE)
+  )
+```
