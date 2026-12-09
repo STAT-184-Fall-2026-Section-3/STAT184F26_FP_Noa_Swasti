@@ -128,6 +128,7 @@ knitr::kable(
   digits = 2
 )
 ```
+## Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Table 1 displays the final placements and average judges’ scores for the five finalists. Interestingly, the team that finished in 2nd place had a slightly higher average judges’ score (85.04) than the team that finished in 1st place (84.75). Additionally, similar to what was shown in Figure 1, the teams that finished in 3rd and 4th place had considerably lower average judges’ scores than the other three finalists. This may suggest that audience votes played an important role in determining the final placements, particularly for the teams that finished in 1st and 2nd place (Poptistics, 2026; Wikipedia Contributors, 2026). 
 
 ```{r}
 #| label: tbl-summary
@@ -168,6 +169,7 @@ knitr::kable(
   digits = 2
 )
 ```
+##Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Table 2 provides  summary statistics for average judges’ scores, the week each team last danced, and final placement. The average judges’ score across all teams was 66.91, with a median of 70.29. Teams danced for an average of 7 weeks, while the average final placement was 8th place. These statistics give a good perspective of how the celebrities performed throughout the competition and the range of results across all teams (Poptistics, 2026; Wikipedia Contributors, 2026).
 
 ```{r}
 #| label: fig-finalist-scores
@@ -186,6 +188,8 @@ ggplot(FinalistTable, aes(x = factor(placement), y = average_score)) +
     y = "Average judges' score (%)"
   )
 ```
+
+##Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Figure 1 is a bar graph that shows the relationship between each team’s average judges’ score for each finalist by final placement. For context, there are five finalists in the last episode of Dancing with the Stars, meaning that all of the team’s scores were averaged across 11 weeks. The teams that earned 3rd and 4th place both received lower average judges’ scores than the team that earned 5th place. This may suggest that audience votes played a larger role in determining the final placements for these teams, allowing them to finish ahead of teams with higher judges’ scores. As expected the teams that earned 1st and 2nd place had the highest average judges’ scores. Overall, this suggests that while higher average judges’ scores were generally associated with better final placements, audience votes may have also influenced the final placements (Poptistics, 2026; Wikipedia Contributors, 2026). 
 
 ```{r}
 
@@ -209,6 +213,9 @@ ggplot(EliminatedTeams, aes(x = week_last_danced, y = average_score)) +
     y = "Average judges' score (%)"
   )
 ```
+##
+Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Figure 2 is a scatterplot that shows the relationship between each team’s average judges’ score and the week they were eliminated from the competition. For the most part teams that lasted longer in the competition tended to have higher average judges’ scores. Teams eliminated in earlier weeks generally had lower average scores in the 40-60 range. On the other hand, teams that made it to weeks 8, 9, and 10 had some of the highest average scores in the 70-almost 90 range. However there are a few exceptions, such as the team eliminated in Week 5. This team had a lower average score than all of the teams eliminated before them except for the one of the two teams eliminated on Week 1. Overall, this suggests a positive relationship between average judges’ scores and how long a team remains in the competition, meaning teams with higher judges’ scores usually lasted longer in the competition (Poptistics, 2026; Wikipedia Contributors, 2026). 
+
 ## References
 
 Poptistics [@poptistics]. (n.d.). [Instagram post about Dancing with the Stars scores]. Instagram. https://www.instagram.com/p/Dd9cK-AkRZx/
