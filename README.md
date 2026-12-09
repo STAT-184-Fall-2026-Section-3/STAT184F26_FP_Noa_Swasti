@@ -8,8 +8,8 @@ Our report includes summary tables and graphs made in R.
 
 ## Research Questions
 
-1. How do finalists’ average judges’ scores compare with their final placements?
-2. Are teams’ average judges’ scores related to the week they were eliminated?
+1. How does the average score of the finalists compare to their final placement? 
+2. Is there a relationship between a team's average judges' scores and the week in which they are eliminated from Dancing with the Stars?
 
 ## Data Sources
 
