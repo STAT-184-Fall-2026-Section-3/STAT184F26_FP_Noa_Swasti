@@ -50,25 +50,35 @@ FAIR and CARE are two sets of principles that help explain whether data is handl
 
   That said, FAIR is more directly applicable to this project. Our project uses publicly available entertainment data. Therefore, aspects of CARE such as Authority to Control are less directly applicable.
 
+- ji
+
 '''
 
 ```{r}
 #| label: setup
 #| echo: false
 
+# Code style guide: Tidyverse Style Guide
 library(tidyverse)
 library(knitr)
 
-DWTS <- read.csv("./datasets /Week Eliminated and Place  - Sheet1.csv", header = TRUE)
+Scores <- read.csv(
+  "./datasets/dwts_scores.xlsx - Sheet1 (1).csv",
+  skip = 1,
+  header = TRUE,
+  strip.white = TRUE
+)
 
+Results <- read.csv(
+  "./datasets/Week Eliminated and Place  - Sheet1.csv",
+  header = TRUE,
+  strip.white = TRUE
+)
 ```
 
-``` r
-{r}
-#| label: clean-scores
-#| eacho: false
-
-DWTSLong <- DWTS %>%
+```{r}
+DWTSLong <- Scores %>%
+  mutate(across(week1:week11, as.character)) %>%
   pivot_longer(
     cols = week1:week11,
     names_to = "week",
@@ -76,8 +86,128 @@ DWTSLong <- DWTS %>%
   ) %>%
   mutate(
     week = parse_number(week),
-    score = parse_number(score)
+    score = as.numeric(na_if(as.character(score), "-"))
+  ) %>%
+  rename(celebrity = Celebrity)
+
+TeamAverage <- DWTSLong %>%
+  group_by(celebrity) %>%
+  summarize(
+    average_score = mean(score, na.rm = TRUE)
+  )
+```
+
+```{r}
+ResultsClean <- Results %>%
+  rename(
+    celebrity = Celebrity,
+    week_last_danced = Week.of.Last.Dance,
+    placement = Placement
+  ) %>%
+  mutate(
+    celebrity = ifelse(celebrity == "Amber Glen", "Amber Glenn", celebrity),
+    celebrity = ifelse(celebrity == "Conor Leavitt", "Conner Leavitt", celebrity)
+  ) %>%
+  select(celebrity, week_last_danced, placement)
+
+TeamAverage <- TeamAverage %>%
+  left_join(ResultsClean, by = "celebrity")
+```
+
+```{r}
+#| label: tbl-finalists
+#| echo: false
+
+FinalistTable <- TeamAverage %>%
+  filter(placement <= 5) %>%
+  select(placement, celebrity, average_score) %>%
+  arrange(placement)
+
+knitr::kable(
+  FinalistTable,
+  caption = "Finalists' placements and average judges' scores",
+  col.names = c("Final Placement", "Celebrity", "Average Judges' Score"),
+  digits = 2
+)
+```
+
+```{r}
+#| label: tbl-summary
+#| echo: false
+
+ScoreStats <- TeamAverage %>%
+  summarize(
+    variable = "Average judges' score",
+    mean = mean(average_score, na.rm = TRUE),
+    median = median(average_score, na.rm = TRUE),
+    minimum = min(average_score, na.rm = TRUE),
+    maximum = max(average_score, na.rm = TRUE)
   )
 
-  
+WeekStats <- TeamAverage %>%
+  summarize(
+    variable = "Week last danced",
+    mean = mean(week_last_danced, na.rm = TRUE),
+    median = median(week_last_danced, na.rm = TRUE),
+    minimum = min(week_last_danced, na.rm = TRUE),
+    maximum = max(week_last_danced, na.rm = TRUE)
+  )
+
+PlacementStats <- TeamAverage %>%
+  summarize(
+    variable = "Final placement",
+    mean = mean(placement, na.rm = TRUE),
+    median = median(placement, na.rm = TRUE),
+    minimum = min(placement, na.rm = TRUE),
+    maximum = max(placement, na.rm = TRUE)
+  )
+
+SummaryTable <- bind_rows(ScoreStats, WeekStats, PlacementStats)
+
+knitr::kable(
+  SummaryTable,
+  caption = "Summary statistics for scores and competition results",
+  digits = 2
+)
+```
+
+```{r}
+#| label: fig-finalist-scores
+#| fig-cap: "Average judges' score for each finalist by final placement."
+#| echo: false
+
+ggplot(FinalistTable, aes(x = factor(placement), y = average_score)) +
+  geom_col() +
+  scale_y_continuous(
+    breaks = seq(0, 100, by = 10),
+    limits = c(0, 100)
+  ) +
+  labs(
+    title = "Finalists' Average Judges' Scores by Placement",
+    x = "Final placement",
+    y = "Average judges' score (%)"
+  )
+```
+
+```{r}
+
+#| label: fig-elimination-score
+#| fig-cap: "Each point represents one eliminated team."
+#| echo: false
+
+EliminatedTeams <- TeamAverage %>%
+  filter(placement > 5)
+
+ggplot(EliminatedTeams, aes(x = week_last_danced, y = average_score)) +
+  geom_point() +
+  scale_x_continuous(breaks = 1:11) +
+  scale_y_continuous(
+    breaks = seq(0, 100, by = 10),
+    limits = c(0, 100)
+  ) +
+  labs(
+    title = "Average Judges' Score and Week Eliminated",
+    x = "Week eliminated",
+    y = "Average judges' score (%)"
+  )
 ```
