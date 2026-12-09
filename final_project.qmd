@@ -50,8 +50,6 @@ FAIR and CARE are two sets of principles that help explain whether data is handl
 
   That said, FAIR is more directly applicable to this project. Our project uses publicly available entertainment data. Therefore, aspects of CARE such as Authority to Control are less directly applicable.
 
-- ji
-
 '''
 
 ```{r}
@@ -210,4 +208,14 @@ ggplot(EliminatedTeams, aes(x = week_last_danced, y = average_score)) +
     x = "Week eliminated",
     y = "Average judges' score (%)"
   )
+```
+## References
+
+Poptistics [@poptistics]. (n.d.). [Instagram post about Dancing with the Stars scores]. Instagram. https://www.instagram.com/p/Dd9cK-AkRZx/
+
+Wikipedia contributors. (n.d.). *Dancing with the Stars (American TV series) season 35*. In *Wikipedia*. Retrieved December 9, 2026, from https://en.wikipedia.org/wiki/Dancing_with_the_Stars_(American_TV_series)_season_35
+
+## Code Appendix
+
+```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
