@@ -168,6 +168,7 @@ ggplot(FinalistScores, aes(x = factor(placement), y = score)) +
 ```
 
 Figure 1 shows the distribution of weekly judges' scores for each of the five finalists, grouped by final placement. The line inside each box is the median and the box contains the middle half of the weekly scores. This helps us see how consistent the scores were alongside the averages in Table 1. The first-and second-place teams had the highest median scores, both at 87.5%, while the third- and fourth-place teams had notably lower medians. That said, the fifth-place team had a higher median score than both the third- and fourth-place teams. The fourth-place team also had a wider spread of scores compared to the other finalists, ranging from 40% to 91.67%. This larger range suggests more variation in their judges’ scores across weeks. Looking at the distribution of scores provides deeper insight than directly comparing judges’ scores. Overall, the boxplot depicts how although higher judges’ scores were generally associated with better final placements, there were exceptions to this association. This may suggest that audience votes also played a role in determining the final placements, since judges' scores were not the only factor influencing the competition results (Poptistics, 2026; Wikipedia Contributors, 2026).
+
 ### Scores and the last week danced
 
 ```{r}
