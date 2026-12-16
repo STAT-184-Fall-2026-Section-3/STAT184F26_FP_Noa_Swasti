@@ -1,5 +1,6 @@
 ---
 title: "Judges’ Scores and Competition Results on Dancing with the Stars"
+subtitle: "STAT 184: Introduction to R"
 author: "Noa and Swasti"
 format: pdf
 editor: visual
@@ -144,7 +145,7 @@ knitr::kable(
 )
 ```
 
-Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Table 1 displays the final placements and average judges’ scores for the five finalists. Interestingly, the team that finished in 2nd place had a slightly higher average judges’ score (85.04%) than the team that finished in 1st place (84.75). Additionally, similar to what was shown in Figure 1, the teams that finished in 3rd and 4th place had considerably lower average judges’ scores than the other three finalists. This may suggest that audience votes played an important role in determining the final placements, particularly for the teams that finished in 1st and 2nd place (Poptistics, 2026; Wikipedia Contributors, 2026).
+Based on the data from the Dancing with the Stars Wikipedia page and the Poptistics Instagram page, Table 1 displays the final placements and average judges’ scores for the five finalists. Interestingly, the team that finished in 2nd place had a slightly higher average judges’ score (85.04%) than the team that finished in 1st place (84.75%). Additionally, similar to what was shown in Figure 1, the teams that finished in 3rd and 4th place had considerably lower average judges’ scores than the other three finalists. This may suggest that audience votes played an important role in determining the final placements, particularly for the teams that finished in 1st and 2nd place (Poptistics, 2026; Wikipedia Contributors, 2026).
 
 ```{r}
 #| label: fig-finalist-scores
@@ -239,7 +240,7 @@ knitr::kable(
 )
 ```
 
-Table 2 provides summary statistics for average judges’ scores, the week each team last danced, and final placement. Across all teams, the average judges’ score was 66.83%, while the median was 70.29%. The mean being slightly lower than the median (by 3.46%) suggests that some teams with lower average judges’ scores brought down the overall mean. Teams last danced in an average of 7 weeks, with a median of 7.5 weeks. The average final placement was 8.44, with a median of 8.50. It is important to note that a lower placement number represents a better finish (i.e placement number 1 goes to the winner of Dancing with the Stars). That said these statistics show that the teams were distributed across the 16 available placements with some double eliminations on the same week ending with the same placement. These statistics give a good perspective of how the celebrities performed throughout the competition and the range of results across all teams (Poptistics, 2026; Wikipedia Contributors, 2026).
+Table 2 provides summary statistics for average judges’ scores, the week each team last danced, and final placement. Across all teams, the average judges’ score was 66.83%, while the median was 70.29%. The mean being slightly lower than the median (by 3.46) suggests that some teams with lower average judges’ scores brought down the overall mean. The mean last week danced was Week &, with a median of 7.5 weeks. The average final placement was 8.44, with a median of 8.50. It is important to note that a lower placement number represents a better finish (i.e placement number 1 goes to the winner of Dancing with the Stars). That said these statistics show that the teams were distributed across the 16 available placements with some double eliminations on the same week ending with the same placement. These statistics give a good perspective of how the celebrities performed throughout the competition and the range of results across all teams (Poptistics, 2026; Wikipedia Contributors, 2026).
 
 
 ## Conclusion
